@@ -1,0 +1,50 @@
+<div class="home-page">
+  <app-search-bar (searchEvent)="onSearch($event)"></app-search-bar>
+
+  <div class="container">
+    <div class="loading" *ngIf="isLoading">
+      <div class="spinner"></div>
+      <p>Cargando peliculas...</p>
+    </div>
+
+    <div class="content" *ngIf="!isLoading">
+      <div class="search-results" *ngIf="isSearching">
+        <app-movie-list
+          [movies]="searchResults"
+          [title]="'Resultados de Busqueda'"
+        ></app-movie-list>
+      </div>
+
+      <div class="categories" *ngIf="!isSearching">
+        <div class="category-tabs">
+          <button
+            class="tab-btn"
+            [class.active]="activeCategory === 'popular'"
+            (click)="setCategory('popular')"
+          >
+            Populares
+          </button>
+          <button
+            class="tab-btn"
+            [class.active]="activeCategory === 'top-rated'"
+            (click)="setCategory('top-rated')"
+          >
+            Mejor Calificadas
+          </button>
+          <button
+            class="tab-btn"
+            [class.active]="activeCategory === 'upcoming'"
+            (click)="setCategory('upcoming')"
+          >
+            Proximos Estrenos
+          </button>
+        </div>
+
+        <app-movie-list
+          [movies]="getCurrentMovies()"
+          [title]="getCurrentTitle()"
+        ></app-movie-list>
+      </div>
+    </div>
+  </div>
+</div>

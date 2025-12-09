@@ -1,0 +1,15 @@
+<div class="search-bar">
+  <div class="search-container">
+    <input
+      type="text"
+      [(ngModel)]="searchQuery"
+      (input)="onInputChange()"
+      (keyup.enter)="onSearch()"
+      placeholder="Buscar peliculas, series..."
+      class="search-input"
+    >
+    <button (click)="onSearch()" class="search-button">
+      Buscar
+    </button>
+  </div>
+</div>

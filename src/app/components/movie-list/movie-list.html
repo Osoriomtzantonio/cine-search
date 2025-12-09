@@ -1,0 +1,10 @@
+<div class="movie-list" *ngIf="movies && movies.length > 0">
+  <h2 class="section-title" *ngIf="title">{{ title }}</h2>
+  <div class="movies-grid">
+    <app-movie-card *ngFor="let movie of movies" [movie]="movie"></app-movie-card>
+  </div>
+</div>
+
+<div class="no-results" *ngIf="movies && movies.length === 0">
+  <p>No se encontraron resultados</p>
+</div>

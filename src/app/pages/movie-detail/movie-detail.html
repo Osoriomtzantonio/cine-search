@@ -1,0 +1,57 @@
+<div class="movie-detail-page">
+  <div class="loading" *ngIf="isLoading">
+    <div class="spinner"></div>
+    <p>Cargando detalles...</p>
+  </div>
+
+  <div class="detail-content" *ngIf="!isLoading && movie">
+    <div class="backdrop" [style.background-image]="'url(' + getImageUrl(movie.backdrop_path) + ')'">
+      <div class="backdrop-overlay"></div>
+    </div>
+
+    <div class="container">
+      <button class="back-btn" (click)="goBack()">Volver</button>
+
+      <div class="movie-header">
+        <div class="poster">
+          <img [src]="getImageUrl(movie.poster_path)" [alt]="getTitle()">
+        </div>
+
+        <div class="movie-info">
+          <h1 class="title">{{ getTitle() }}</h1>
+          <p class="tagline" *ngIf="movie.tagline">{{ movie.tagline }}</p>
+
+          <div class="meta-info">
+            <span class="year">{{ getYear() }}</span>
+            <span class="rating">⭐ {{ movie.vote_average.toFixed(1) }}</span>
+            <span class="votes">({{ movie.vote_count }} votos)</span>
+          </div>
+
+          <div class="genres" *ngIf="movie.genres">
+            <span class="genre" *ngFor="let genre of movie.genres">{{ genre.name }}</span>
+          </div>
+
+          <button class="favorite-btn-detail" (click)="toggleFavorite()" [class.is-favorite]="isFavorite()">
+            {{ isFavorite() ? '❤ Eliminar de Favoritos' : '♡ Agregar a Favoritos' }}
+          </button>
+
+          <div class="overview">
+            <h2>Sinopsis</h2>
+            <p>{{ movie.overview || 'Sin sinopsis disponible' }}</p>
+          </div>
+        </div>
+      </div>
+
+      <div class="cast-section" *ngIf="movie.credits && movie.credits.cast && movie.credits.cast.length > 0">
+        <h2>Reparto Principal</h2>
+        <div class="cast-grid">
+          <div class="cast-card" *ngFor="let actor of movie.credits.cast.slice(0, 6)">
+            <img [src]="getImageUrl(actor.profile_path, 'w185')" [alt]="actor.name">
+            <p class="actor-name">{{ actor.name }}</p>
+            <p class="character">{{ actor.character }}</p>
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+</div>

@@ -1,0 +1,25 @@
+<div class="movie-card" *ngIf="movie">
+  <a [routerLink]="getRouterLink()" class="card-link">
+    <div class="card-image">
+      <img
+        [src]="getImageUrl(movie.poster_path)"
+        [alt]="getTitle()"
+        loading="lazy"
+      >
+      <button
+        class="favorite-btn"
+        (click)="toggleFavorite($event)"
+        [class.is-favorite]="isFavorite()"
+      >
+        <span class="heart">{{ isFavorite() ? '❤' : '♡' }}</span>
+      </button>
+    </div>
+    <div class="card-content">
+      <h3 class="movie-title">{{ getTitle() }}</h3>
+      <div class="movie-info">
+        <span class="year">{{ getYear() }}</span>
+        <span class="rating">⭐ {{ movie.vote_average.toFixed(1) }}</span>
+      </div>
+    </div>
+  </a>
+</div>

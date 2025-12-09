@@ -1,0 +1,22 @@
+<div class="favorites-page">
+  <div class="container">
+    <div class="page-header">
+      <h1>Mis Favoritos</h1>
+      <button class="clear-btn" *ngIf="favoriteMovies.length > 0" (click)="clearAll()">
+        Eliminar Todos
+      </button>
+    </div>
+
+    <div class="empty-state" *ngIf="favoriteMovies.length === 0">
+      <div class="empty-icon">♡</div>
+      <h2>No tienes favoritos aun</h2>
+      <p>Comienza a agregar peliculas y series a tus favoritos</p>
+      <a routerLink="/" class="go-home-btn">Explorar Contenido</a>
+    </div>
+
+    <app-movie-list
+      *ngIf="favoriteMovies.length > 0"
+      [movies]="favoriteMovies"
+    ></app-movie-list>
+  </div>
+</div>

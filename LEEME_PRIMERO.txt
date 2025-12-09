@@ -1,0 +1,74 @@
+╔════════════════════════════════════════════════════════════╗
+║                                                            ║
+║   INSTRUCCIONES PARA ALOJAR EN GITHUB Y OBTENER URL       ║
+║                                                            ║
+╚════════════════════════════════════════════════════════════╝
+
+OPCION 1: AUTOMATICO (Mas Facil)
+═══════════════════════════════════════════════════
+
+1. Primero, crea el repositorio en GitHub:
+   - Ve a https://github.com/
+   - Click en "New" o "+"
+   - Nombre: cine-search
+   - Tipo: Public
+   - NO marcar "Initialize with README"
+   - Click "Create repository"
+
+2. Ejecuta el script automatico:
+   
+   ./deploy-github.sh
+
+3. Te pedira tu usuario de GitHub, ingresalo y presiona Enter
+
+4. Listo! Tu URL sera:
+   https://TU_USUARIO.github.io/cine-search/
+
+
+OPCION 2: MANUAL (Paso a Paso)
+═══════════════════════════════════════════════════
+
+Ver archivo: DEPLOY_GITHUB.md
+
+
+COMANDOS RAPIDOS
+═══════════════════════════════════════════════════
+
+# Subir a GitHub (reemplaza TU_USUARIO)
+git init
+git add .
+git commit -m "Proyecto CineSearch"
+git branch -M main
+git remote add origin https://github.com/TU_USUARIO/cine-search.git
+git push -u origin main
+
+# Deploy a GitHub Pages
+npm install -g angular-cli-ghpages
+ng build --base-href "/cine-search/"
+npx angular-cli-ghpages --dir=dist/cine-search/browser
+
+
+TU URL FINAL
+═══════════════════════════════════════════════════
+
+https://TU_USUARIO.github.io/cine-search/
+
+(Puede tardar 1-2 minutos en estar disponible)
+
+
+PROBLEMAS COMUNES
+═══════════════════════════════════════════════════
+
+Si dice "remote origin already exists":
+   git remote remove origin
+   git remote add origin https://github.com/TU_USUARIO/cine-search.git
+
+Si la pagina se ve en blanco:
+   ng build --base-href "/cine-search/"
+   npx angular-cli-ghpages --dir=dist/cine-search/browser
+
+
+═══════════════════════════════════════════════════
+Proyecto creado para: Antonio Osorio Martinez
+Asignatura: Desarrollo de Software Frontend II
+═══════════════════════════════════════════════════

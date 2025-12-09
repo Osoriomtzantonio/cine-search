@@ -1,0 +1,20 @@
+<header class="header">
+  <div class="container">
+    <div class="header-content">
+      <div class="logo">
+        <a routerLink="/">
+          <h1>CineSearch</h1>
+          <span class="tagline">Descubre tu siguiente pelicula</span>
+        </a>
+      </div>
+      <nav class="nav">
+        <a routerLink="/" routerLinkActive="active" [routerLinkActiveOptions]="{exact: true}">
+          Inicio
+        </a>
+        <a routerLink="/favorites" routerLinkActive="active">
+          Favoritos
+        </a>
+      </nav>
+    </div>
+  </div>
+</header>
